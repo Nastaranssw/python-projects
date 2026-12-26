@@ -121,6 +121,55 @@ class LibraryManager:
             print("just enter a number")
     
     
+    def read_book(self):
+        if not books:
+            print("library is empty")
+            return
+        for index, item in enumerate(books, start=1):
+            print(f"{index} - title: {item['title']} - author: {item['author']} - book_id: {item['id']} - genre: {item['genre']} - pages: {item['pages']} - rating: {item['rating']} - reading_status: {item['is_read']}")
+        try:
+            part1 = int(input("which book you read: "))
+            if part1 < 1 or part1 > len(books):
+                print("invalid number")
+                return
+            part2 = books[part1 - 1]
+            part2["is_read"] = True
+            print("mark as read! ")
+            
+        except ValueError:
+            print("just enter a number")
+        
+
+    def filtering_by_genre(self):
+        if not books:
+            print("library is empty")
+            return
+        
+        filter_book = []
+        question= input("enter genre: ").strip().lower()
+        for book in books:
+            if book["genre"].lower() == question:
+                filter_book.append(book)
+        if filter_book:
+            print(f"books in {question} genre is/are: ")
+            for book in filter_book:
+                print(f"title: {book['title']} - author: {book['author']} - rating: {book['rating']}")                
+        else:
+            print("this genre is not in list")
+            
+    def highest_rated_book(self):
+        if not books:
+            print("library is empty")
+            return
+        highest_rate=0
+        highest_name=""
+        for book in books:
+            if book["rating"] >  highest_rate:
+                highest_rate = book["rating"]
+                highest_name = book["title"]
+        print(f"the highest rating belongs to {highest_name} with {highest_rate} as rating")
+        
+    
 manager = LibraryManager()
 while True:
 
@@ -157,6 +206,15 @@ while True:
 
         if number == 4:
             manager.delete_books()
+            
+        if number == 5:
+            manager.read_book()
+            
+        if number == 6:
+            manager.filtering_by_genre()
+            
+        if number == 7:
+            manager.highest_rated_book()
             
     except ValueError:
             print("just enter a number")        
