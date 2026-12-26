@@ -25,3 +25,19 @@ class Expense:
 class ExpenseManager:
     def __init__(self):
         self.expenses = []
+        
+        
+        
+manager = ExpenseManager()
+while True:
+    print(" --PERSONAL EXPENSE ANALYZER-- ")
+    print("1- add expense")
+    print("2- show all expenses")
+    print("3- search expense")
+    print("4- delete expense")
+    print("5- calculate total average")
+    print("6- calculate average expense")
+    print("7- show highest expense")
+    print("8- show lowest expense")
+    print("9- analyze expenses by category")
+    print("10- exit")
