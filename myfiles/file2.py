@@ -87,6 +87,41 @@ class ExpenseManager:
             
         except ValueError:
             print("invalid value")
+    
+    def calculate_all_expense(self):
+        total = 0
+        for item in prices:
+            total += item["amount"]
+        print(f"all prices are {total}")
+
+    def calculate_avg_expense(self):
+        if not prices:
+            print("there is no expense to calculate")
+            return
+        sum_expense = sum(item["amount"] for item in prices)
+        average =round( sum_expense / len(prices))
+        print(f"the average of all amounts are: {average}")
+        
+    def the_highest_amount(self):
+        if not prices:
+            print("there is no value")
+            return
+        max_amount = 0
+        max_title = ""
+        for item in prices:
+            if item["amount"] > max_amount:
+                max_amount = item["amount"]
+                max_title = item["title"]
+        print(f"the highest amount belongs to {max_title} with {max_amount} for prices")
+
+    def the_lowest_amount(self):
+        if not prices:
+            print("prices is empty")
+            return
+        min_amount = min(item["amount"] for item in prices)
+        for item in prices:
+            if item["amount"] == min_amount:
+                print(item["title"], min_amount)
         
 manager = ExpenseManager()
 while True:
@@ -124,6 +159,18 @@ while True:
 
         elif number == 4:
             manager.delete_expense()
+            
+        elif number == 5:
+            manager.calculate_all_expense()
+            
+        elif number == 6:
+            manager.calculate_avg_expense()
+            
+        elif number == 7:
+            manager.the_highest_amount()
+            
+        elif number == 8:
+            manager.the_lowest_amount()
             
     except ValueError:
         print("just enter number")
