@@ -122,6 +122,17 @@ class ExpenseManager:
         for item in prices:
             if item["amount"] == min_amount:
                 print(item["title"], min_amount)
+                
+    
+    def analyzer_category(self):
+        found = False
+        category_name = input("enter category's title for analysing: ").strip().lower()
+        for item in prices:
+            if category_name == item["category"]:
+                print(f"{item['title']} - {item['amount']}")
+                found = True
+        if not found:
+            print(f"{category_name} not in category's name!")
         
 manager = ExpenseManager()
 while True:
@@ -171,6 +182,17 @@ while True:
             
         elif number == 8:
             manager.the_lowest_amount()
+            
+        elif number == 9:
+            manager.analyzer_category()
+            
+        elif number == 10:
+            with open(path_file, "w") as file:
+                json.dump(prices, file, indent= 4)
+                print("goodbye")
+                break
+        else:
+            print("invalid number")
             
     except ValueError:
         print("just enter number")
