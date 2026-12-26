@@ -1,8 +1,8 @@
 """personal library manager"""
 import json
-from random import randint
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
+from random import randint
 
 file_path = Path("library.json")
 if not file_path.exists():
@@ -24,7 +24,102 @@ class Book:
 
 
 class LibraryManager:
-    pass
+    def add_book(self, book):
+        if book.title == "":
+            print("invalid title")
+            return
+        if book.author == "":
+            print("invalid author")
+            return
+        if book.genre == "":
+            print("invalid genre")
+            return
+        if book.pages <= 0:
+            print("invalid pages for book")
+            return
+        if book.rating < 0 or book.rating > 10:
+            print("invalid rating")
+            return
+        for item in books:
+            if item["title"] == book.title:
+                print("this title is already exist!")
+                return
+        books.append({
+            "title": book.title,
+            "author": book.author,
+            "id": book.book_id,
+            "genre": book.genre,
+            "pages": book.pages,
+            "rating": book.rating,
+            "is_read": False
+        })
+
+    def show_all(self):
+        if not books:
+            print("library is empty")
+            return
+
+        for index, item in enumerate(books, start=1):
+            print(f"{index} - title: {item['title']} - author: {item['author']} - book_id: {item['id']} - genre: {item['genre']} - pages: {item['pages']} - rating: {item['rating']} - reading_status: {item['is_read']}")
+
+    def search_books(self):
+        if not books:
+            print("thers has no books for searching")
+            return
+
+        print("you can search book by 2 options. 1. title/ 2. id")
+        print("which option is comfortable for you.1 or 2?")
+        try:
+            choose = int(input("enter your option: "))
+            if choose == 1:
+                book_title = input("enter title for searching: ")
+                found = False
+                for item in books:
+                    if book_title == item["title"]:
+                        print("searching ..... ")
+                        print(
+                            f"{book_title} - {item['author']} - {item['id']} - {item['genre']} - {item['pages']} - {item['rating']}")
+                        found = True
+                if not found:
+                    print("this book is not in list, you can add it")
+
+            elif choose == 2:
+                book_id_search = int(input("enter book id: "))
+                find = False
+                for value in books:
+                    if book_id_search == value["id"]:
+                        print("searching ....")
+                        print(
+                            f"{value['title']} - {value['author']} - {value['id']} - {value['genre']} - {value['pages']} - {value['rating']}")
+                        find = True
+                if not find:
+                    print("this id is not in list, please check id and then try again")
+            else:
+                print("this option is not valid, try again later")
+
+        except ValueError:
+            print("just enter a number")
+
+    def delete_books(self):
+        if not books:
+            print("library is empty")
+            return
+
+        for index, item in enumerate(books, start=1):
+            print(f"{index} - title: {item['title']} - author: {item['author']} - book_id: {item['id']} - genre: {item['genre']} - pages: {item['pages']} - rating: {item['rating']} - reading_status: {item['is_read']}")
+        try:
+            choose1 = int(input("enter your number for choosing: "))
+            if choose1 < 1 or choose1 > len(books):
+                print("invalid nimber for deleting")
+                return
+
+            choose2 = books[choose1 - 1]
+            books.remove(choose2)
+            print("deleted")
+
+        except ValueError:
+            print("just enter a number")
+
 
 
 
