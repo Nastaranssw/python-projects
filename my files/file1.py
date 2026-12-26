@@ -10,3 +10,18 @@ if not file_path.exists():
         json.dump([], file)
 with open(file_path, "r") as file:
     books = json.load(file)
+
+
+class Book:
+    def __init__(self, title, author, book_id, genre, pages, rating):
+        self.title = title
+        self.author = author
+        self.book_id = book_id
+        self.genre = genre
+        self.pages = pages
+        self.rating = rating
+        self.is_read = False
+
+
+class LibraryManager:
+    pass
