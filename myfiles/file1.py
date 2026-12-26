@@ -170,6 +170,69 @@ class LibraryManager:
         print(f"the highest rating belongs to {highest_name} with {highest_rate} as rating")
         
     
+    def unread_books(self):
+        if not books:
+            print("library is empty")
+            return
+        
+        for book in books:
+            if not book["is_read"]:
+                print(book["title"]) 
+                
+    def edit_books(self):
+        if not books:
+            print("library is empty")
+            return
+        
+        for index, book in enumerate(books, start= 1):
+            print(f"{index} - title: {book['title']} - author: {book['author']} - book_id: {book['id']} - genre: {book['genre']} - pages: {book['pages']} - rating: {book['rating']} - reading_status: {book['is_read']}")
+        try:
+            book_editing1 = int(input("which book you want to update: "))   
+            if book_editing1 < 1 or book_editing1 > len(books):
+                print("invalid number")
+                return
+            book_update = books[book_editing1 - 1]
+            print("which number you want to update")
+            print("1- title / 2- author / 3- genre / 4- pages / 5- rating")
+            choose_part = int(input("enter your number: "))
+            if choose_part == 1:
+                new_title = input("enter new title: ")
+                if new_title == "":
+                    print("invalid title")
+                    return
+                book_update["title"] = new_title
+            elif choose_part == 2:
+                new_author = input("enter new author: ")
+                if new_author == "":
+                    print("invalid author")
+                    return
+                book_update["author"] = new_author
+            elif choose_part == 3:
+                new_genre = input("enter new genre: ")
+                if new_genre =="":
+                    print("invalid genre")
+                    return
+                book_update["genre"] = new_genre
+            elif choose_part == 4:
+                new_pages = int(input("enter new pages: "))
+                if new_pages <= 0:
+                    print("invalid pages")
+                    return
+                book_update["pages"] = new_pages
+            elif choose_part == 5:
+                new_rating = float(input("enter new rating: "))
+                if new_rating < 1 or new_rating > 10:
+                    print("invalid rating")
+                    return
+                book_update["rating"] = new_rating
+            else:
+                print("this number not allowed")
+                return
+            
+        except ValueError:
+            print("just enter a number")
+            
+            
 manager = LibraryManager()
 while True:
 
@@ -198,23 +261,38 @@ while True:
             book_info = Book(title, author, book_id, genre, pages, rating)
             manager.add_book(book_info)
 
-        if number == 2:
+        elif number == 2:
             manager.show_all()
 
-        if number == 3:
+        elif number == 3:
             manager.search_books()
 
-        if number == 4:
+        elif number == 4:
             manager.delete_books()
             
-        if number == 5:
+        elif number == 5:
             manager.read_book()
             
-        if number == 6:
+        elif number == 6:
             manager.filtering_by_genre()
             
-        if number == 7:
+        elif number == 7:
             manager.highest_rated_book()
             
+        elif number == 8:
+            manager.unread_books()
+            
+        elif number == 9:
+            manager.edit_books()
+
+        elif number == 10:
+            with open(file_path, "w") as file:
+                json.dump(books, file, indent= 4)
+                print("goodbye")
+                break
+                
     except ValueError:
             print("just enter a number")        
+            
+    with open("library.json", "w") as file:
+        json.dump(books, file, indent=4)
